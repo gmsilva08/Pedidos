@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pedidos-backend
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:gabriel}
+    password: ${RABBITMQ_PASS:gabriel123}
+    virtual-host: ${RABBITMQ_VHOST:/}
+    listener:
+      simple:
+        acknowledge-mode: auto
+        default-requeue-rejected: false
+
+app:
+  filas:
+    entrada: pedidos.entrada.gabriel
+    entrada-dlq: pedidos.entrada.gabriel.dlq
+    status-sucesso: pedidos.status.sucesso.gabriel
+    status-falha: pedidos.status.falha.gabriel
